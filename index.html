@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Vibe Coding Bootcamp: Architectural and Market Synthesis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body {
+            background-color: #f5f5f5; /* warm neutral */
+        }
+        .tab-active {
+            border-bottom: 2px solid #a16207; /* warm accent */
+            color: #a16207;
+            font-weight: 600;
+        }
+        .tab {
+            cursor: pointer;
+            padding: 10px 15px;
+            color: #71717a;
+            white-space: nowrap; /* Prevent wrapping */
+        }
+        .filter-toggle {
+            cursor: pointer;
+            padding: 5px 10px;
+            border: 1px solid #d4d4d8;
+            border-radius: 5px;
+        }
+        .filter-toggle-active {
+            background-color: #a16207;
+            color: white;
+            border-color: #a16207;
+        }
+        .chart-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+        .tooltip {
+            visibility: hidden;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%; /* Position above the text */
+            left: 50%;
+            margin-left: -75px; /* Center the tooltip */
+            opacity: 0;
+            transition: opacity 0.3s;
+            width: 150px;
+        }
+        .tooltip-container:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+         .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900">Project Vibe Coding Bootcamp</h1>
+            <p class="text-lg text-gray-600 mt-2">Architectural and Market Synthesis for Software 2.0 Developers</p>
+        </header>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap justify-center border-b border-gray-200 mb-8 bg-white p-2 rounded-lg shadow-sm">
+            <div id="tab-market-validation" class="tab tab-active">Market Validation</div>
+            <div id="tab-core-frameworks" class="tab">Core Frameworks</div>
+            <div id="tab-persona-mapping" class="tab">Persona Mapping</div>
+            <div id="tab-glossary" class="tab">Glossary</div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="market-validation-content" class="tab-content space-y-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Market Validation</h2>
+             <p class="text-gray-600 mb-8">Understanding the market landscape, growth trajectories, and developer sentiment is crucial for positioning Project Vibe Coding Bootcamp as a leader in AI-assisted development education.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <h3 class="text-2xl font-semibold mb-2">AI Code Assistant Market Growth</h3>
+                    <p class="text-gray-600 mb-4">This chart projects the explosive growth of the AI Code Assistant market, highlighting the massive opportunity for developers trained in Software 2.0 methodologies.</p>
+                    <div class="chart-container relative h-[40vh] w-full">
+                        <canvas id="market-growth-chart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3 class="text-2xl font-semibold mb-2">Developer Trust vs. Adoption Gap</h3>
+                    <p class="text-gray-600 mb-4">This visualization exposes the critical "trust gap" in AI tool adoption, a problem Project Vibe directly addresses by teaching disciplined "Responsible AI-assisted development."</p>
+                    <div class="chart-container relative h-[40vh] w-full">
+                        <canvas id="trust-gap-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Block: The Paradigm Shift (Software 2.0) -->
+            <div class="chart-container">
+                <h3 class="text-2xl font-semibold mb-2">The Paradigm Shift: Software 2.0 and LLM Orchestration</h3>
+                <p class="text-gray-600">The software engineering landscape is moving from Software 1.0 (deterministic, manual code writing) to Software 2.0 (probabilistic, intent-driven methodologies). This transition involves the adoption of "vibe coding," where the developer acts as an <strong>orchestrator of Large Language Models (LLMs)</strong> to handle implementation details, focusing instead on high-level system architecture and product vision. This shift is validated by the hyper-growth of AI-native IDEs like Cursor, which achieved $100 million in Annual Recurring Revenue (ARR) within 16 months.</p>
+            </div>
+            <!-- Content Block: Economic Awareness and Cost Control -->
+            <div class="chart-container">
+                <h3 class="text-2xl font-semibold mb-2">Economic Awareness and Cost Control in Vibe Coding</h3>
+                <p class="text-gray-600">"Vibe coding" incurs direct compute costs, particularly through agents like Replit Agent, which uses an <strong>"effort-based pricing" model</strong>. Students must master <strong>"Cost-Aware Prompting"</strong> to avoid incurring significant accidental expenses—anecdotal evidence shows users can accidentally spend hundreds of dollars if they don't understand billing triggers. The bootcamp emphasizes using <strong>"Plan Mode"</strong> (low-cost) to verify an AI's approach before authorizing the expensive "Implementation Mode".</p>
+            </div>
+        </div>
+
+        <div id="core-frameworks-content" class="tab-content space-y-8 hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Core Frameworks</h2>
+            <p class="text-gray-600 mb-8">Project Vibe's curriculum is built on a foundation of robust frameworks designed to instill trust, efficiency, and mastery in AI-assisted development.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <h3 class="text-2xl font-semibold mb-2">Prompt Quality vs. Output</h3>
+                    <p class="text-gray-600 mb-4">This Sankey diagram illustrates the critical impact of prompt quality on AI output, demonstrating how context-rich prompts lead to reliable, working code.</p>
+                    <div class="chart-container relative h-[40vh] w-full">
+                        <div id="prompt-sankey-chart"></div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3 class="text-2xl font-semibold mb-2">AI Autonomy Slider</h3>
+                    <p class="text-gray-600 mb-4">Developers learn to strategically adjust AI's autonomy, shifting between "Human-as-Driver" for critical tasks and "Model-as-Driver" for routine automation.</p>
+                    <div class="chart-container relative h-[40vh] w-full flex items-center justify-center">
+                        <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between w-full text-sm text-gray-500 mt-2 absolute top-1/2 -translate-y-1/2">
+                            <span>Human-as-Driver</span>
+                            <span>Collaborative</span>
+                            <span>Model-as-Driver</span>
+                        </div>
+                    </div>
+                </div>
+                 <div class="lg:col-span-2 chart-container">
+                    <h3 class="text-2xl font-semibold mb-2">RAG Process Visualization</h3>
+                    <p class="text-gray-600 mb-4">An interactive representation of Retrieval-Augmented Generation, showing how AI intelligently sources relevant knowledge to ground its responses and prevent hallucinations.</p>
+                    <div class="chart-container relative h-[40vh] w-full flex items-center justify-center text-gray-500 text-center">
+                        <p>Interactive Node Graph (Conceptual Placeholder)</p>
+                        <p class="absolute bottom-4 text-sm">Visualize relevant nodes "lighting up" upon query.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Block: The Context Engineering Lifecycle -->
+            <div class="chart-container">
+                <h3 class="text-2xl font-semibold mb-2">The Context Engineering Lifecycle: Mastering LLM Memory</h3>
+                <p class="text-gray-600">The primary skill taught is <strong>"Context Engineering,"</strong> focusing on managing the LLM's "limited working memory" to prevent "Context Drift". The core methodology is the <strong>Iterate-Validate-Commit Loop</strong>, which includes asking the AI to "plan" its reasoning via <strong>Chain of Thought (CoT) prompting</strong> before code generation. This is followed by a "Vibe Check" (visual verification of UI/UX) and an "Architectural Review" using secondary AI agents to check for hidden vulnerabilities and "code smells" before the code is merged.</p>
+            </div>
+             <!-- Content Block: The Trust Architecture Value Proposition -->
+            <div class="chart-container">
+                <h3 class="text-2xl font-semibold mb-2">The Trust Architecture Value Proposition</h3>
+                <p class="text-gray-600">While 84% of developers utilize AI tools, a critical <strong>46% express a lack of trust</strong> in the accuracy of the outputs. Project Vibe Coding Bootcamp directly addresses this "trust gap" by formalizing the process from trial-and-error to a disciplined "Responsible AI-assisted development" framework. This "Trust Architecture" is solidified through the integration of Google's NotebookLM, which serves as a <strong>Retrieval-Augmented Generation (RAG) companion</strong> to ground AI responses in course material, mitigating the hallucinatory tendencies of open-ended LLMs.</p>
+            </div>
+        </div>
+
+        <div id="persona-mapping-content" class="tab-content space-y-8 hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Persona Mapping</h2>
+            <p class="text-gray-600 mb-8">Project Vibe tailors its curriculum to meet the distinct needs of various developer archetypes, ensuring maximum relevance and impact for every student.</p>
+
+            <div class="flex items-center justify-center mb-6">
+                <span class="text-lg font-medium text-gray-700 mr-4">Select Persona:</span>
+                <select id="persona-select" class="p-2 border border-gray-300 rounded-md">
+                    <option value="Blank Slate Founder">Blank Slate Founder</option>
+                    <option value="Augmented Junior">Augmented Junior</option>
+                    <option value="Legacy Migrator">Legacy Migrator</option>
+                </select>
+            </div>
+
+            <div class="chart-container">
+                <h3 id="persona-title" class="text-2xl font-semibold mb-2">Blank Slate Founder</h3>
+                <p id="persona-pain-points" class="text-gray-700 mb-4"><strong>Pain Points:</strong> Time to market (TTM) is critical; struggles with hiring and managing dev teams; needs to validate ideas quickly with minimal technical debt.</p>
+                <p id="persona-key-metric" class="text-gray-700"><strong>Key Metric:</strong> Time To "Hello World" (TTHW)</p>
+            </div>
+        </div>
+
+        <div id="glossary-content" class="tab-content space-y-8 hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Glossary of Core Terminology</h2>
+            <p class="text-gray-600 mb-8">Mastering the lexicon of Software 2.0 is fundamental. Hover over terms for detailed definitions and their relevance to AI-assisted development.</p>
+
+            <div id="glossary-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Glossary terms will be injected here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Context Window Animation (Conceptual) -->
+    <div id="context-window-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full shadow-xl">
+            <h2 class="text-2xl font-bold mb-4">Context Window: Moving Walkway</h2>
+            <p class="text-gray-700 mb-6">Visualize how code snippets enter and exit the LLM's working memory. As new information is added, older, less relevant context is "forgotten."</p>
+            <div class="relative w-full h-32 bg-gray-100 border border-gray-300 rounded-md overflow-hidden flex items-center justify-start p-2">
+                <div id="conveyor-belt" class="flex transition-transform duration-1000 ease-linear">
+                    <div class="flex-shrink-0 w-24 h-24 bg-blue-200 m-2 flex items-center justify-center text-xs">Snippet A</div>
+                    <div class="flex-shrink-0 w-24 h-24 bg-green-200 m-2 flex items-center justify-center text-xs">Snippet B</div>
+                    <div class="flex-shrink-0 w-24 h-24 bg-yellow-200 m-2 flex items-center justify-center text-xs">Snippet C</div>
+                    <div class="flex-shrink-0 w-24 h-24 bg-red-200 m-2 flex items-center justify-center text-xs">Snippet D</div>
+                    <div class="flex-shrink-0 w-24 h-24 bg-purple-200 m-2 flex items-center justify-center text-xs">Snippet E</div>
+                </div>
+            </div>
+            <button id="context-modal-close" class="mt-6 bg-red-600 text-white px-4 py-2 rounded-lg">Close</button>
+        </div>
+    </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- DATA ---
+    const DB = {
+        MarketVelocityMetrics: [
+            { metric_name: "Cursor ARR Milestone", quantitative_value: "$100 Million", temporal_context: "16 Months", strategic_implication: "Signals sustained demand for AI-native IDEs." },
+            { metric_name: "Replit Agent Funding", quantitative_value: "$20 Million", temporal_context: "Seed Round", strategic_implication: "Indicates strong investor confidence in agentic workflows." }
+        ],
+        BootcampSectorEconomics: [
+            { metric_name: "Global Bootcamp Market Value", quantitative_value: "$3.28 Billion", contextual_notes: "2023 Estimate" },
+            { metric_name: "Average Bootcamp Cost", quantitative_value: "$14,000", contextual_notes: "Range: $9,000 - $20,000" }
+        ],
+        CoreTerminology: [
+            { term: "Context Window", definition: "The limited 'working memory' an LLM has during a conversation or task.", context_for_bootcamp: "Critical for understanding prompt engineering and preventing context drift." },
+            { term: "RAG", definition: "Retrieval-Augmented Generation. AI system retrieves relevant information before generating a response.", context_for_bootcamp: "Ensures AI responses are grounded in factual course material, preventing hallucinations." },
+            { term: "LLM Orchestration", definition: "Coordinating multiple LLMs or an LLM with other tools to achieve complex tasks.", context_for_bootcamp: "The core skill of a Software 2.0 developer, managing AI workflows." },
+            { term: "Vibe Coding", definition: "An intuitive approach to AI-assisted development, focusing on high-level intent rather than explicit instructions.", context_for_bootcamp: "Formalized into a disciplined framework for reliable production output." },
+            { term: "Context Engineering", definition: "The art and science of structuring inputs (prompts, data) to guide an LLM towards desired outputs.", context_for_bootcamp: "The primary skill taught to maximize AI effectiveness and minimize costs." },
+            { term: "Chain of Thought (CoT)", definition: "Prompting technique where an LLM is asked to 'think step by step' before giving a final answer.", context_for_bootcamp: "Improves AI reasoning and allows developers to inspect its thought process." },
+            { term: "Context Drift", definition: "When an LLM loses track of the original task or context due to excessive or irrelevant input.", context_for_bootcamp: "A common pitfall that Context Engineering aims to prevent." },
+             { term: "Agentic Workflows", definition: "AI systems that can plan, execute, and self-correct tasks autonomously.", context_for_bootcamp: "Represents the 'Model-as-Driver' end of the autonomy spectrum; critical for advanced automation." }
+        ],
+        KeyMetrics: {
+            AI_Code_Assistant_Market_Valuation_2030: 97.9, // Billion
+            AI_Market_CAGR: 24.8, // %
+            Trust_Deficit_Percentage: 46, // %
+            Developer_Productivity_Increase: [20, 50], // %
+            Project_Vibe_Pricing_Target: [1500, 3000] // USD
+        },
+        Personas: {
+            "Blank Slate Founder": {
+                pain_points: "Time to market (TTM) is critical; struggles with hiring and managing dev teams; needs to validate ideas quickly with minimal technical debt.",
+                key_metric: "Time To 'Hello World' (TTHW)"
+            },
+            "Augmented Junior": {
+                pain_points: "Overwhelmed by complex codebases; needs rapid learning and error correction; struggles with imposter syndrome and lack of mentorship.",
+                key_metric: "Time To Contribution (TTC)"
+            },
+            "Legacy Migrator": {
+                pain_points: "Dealing with monolithic systems; difficulty integrating new tech with old; high risk of breaking existing functionality.",
+                key_metric: "Technical Debt Reduction Ratio"
+            }
+        }
+    };
+
+    // --- STATE MANAGEMENT ---
+    const state = {
+        activeTab: 'market-validation', // market-validation | core-frameworks | persona-mapping | glossary
+        selectedPersona: 'Blank Slate Founder',
+    };
+
+    // --- CHART INSTANCES ---
+    let marketGrowthChart, trustGapChart;
+
+    // --- DOM ELEMENTS ---
+    const tabs = {
+        'market-validation': document.getElementById('tab-market-validation'),
+        'core-frameworks': document.getElementById('tab-core-frameworks'),
+        'persona-mapping': document.getElementById('tab-persona-mapping'),
+        'glossary': document.getElementById('tab-glossary'),
+    };
+    const tabContents = {
+        'market-validation': document.getElementById('market-validation-content'),
+        'core-frameworks': document.getElementById('core-frameworks-content'),
+        'persona-mapping': document.getElementById('persona-mapping-content'),
+        'glossary': document.getElementById('glossary-content'),
+    };
+
+    const personaSelect = document.getElementById('persona-select');
+    const personaTitle = document.getElementById('persona-title');
+    const personaPainPoints = document.getElementById('persona-pain-points');
+    const personaKeyMetric = document.getElementById('persona-key-metric');
+    const glossaryList = document.getElementById('glossary-list');
+
+    const contextWindowModal = document.getElementById('context-window-modal');
+    const contextModalClose = document.getElementById('context-modal-close');
+    const iterateValidateCommitLoopElement = document.querySelector('#core-frameworks-content .chart-container:nth-of-type(3)'); // Assuming this block will contain the clickable element for the modal
+
+
+    // --- RENDERING FUNCTIONS ---
+    const renderMarketGrowthChart = () => {
+        const globalMarketValue = parseFloat(DB.BootcampSectorEconomics.find(m => m.metric_name === "Global Bootcamp Market Value").quantitative_value.replace(/[^0-9.]/g, ''));
+        const marketValuation2030 = DB.KeyMetrics.AI_Code_Assistant_Market_Valuation_2030;
+
+        const chartData = {
+            labels: ['2023 Estimate', '2030 Forecast'],
+            datasets: [{
+                label: 'Market Value (Billion USD)',
+                data: [globalMarketValue, marketValuation2030],
+                backgroundColor: ['#a16207', '#facc15'],
+                borderColor: ['#854d0e', '#eab308'],
+                borderWidth: 1
+            }]
+        };
+
+        if (marketGrowthChart) marketGrowthChart.destroy();
+        const ctx = document.getElementById('market-growth-chart').getContext('2d');
+        marketGrowthChart = new Chart(ctx, {
+            type: 'bar', // Using bar for simplicity, could be line
+            data: chartData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                         callbacks: {
+                            label: (context) => `$${context.parsed.y} Billion`
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Value in Billion USD'
+                        }
+                    }
+                }
+            }
+        });
+    };
+
+    const renderTrustGapChart = () => {
+        const trustDeficit = DB.KeyMetrics.Trust_Deficit_Percentage;
+        const utilizeAI = 84; // From content block
+
+        const chartData = {
+            labels: ['Developers Utilize AI Tools', 'Developers Lack Trust in AI'],
+            datasets: [{
+                data: [utilizeAI, trustDeficit],
+                backgroundColor: ['#4ade80', '#ef4444'], // Green for utilize, Red for lack trust
+                borderColor: ['#22c55e', '#dc2626'],
+                borderWidth: 1
+            }]
+        };
+
+        if (trustGapChart) trustGapChart.destroy();
+        const ctx = document.getElementById('trust-gap-chart').getContext('2d');
+        trustGapChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: chartData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => `${context.label}: ${context.parsed}%`
+                        }
+                    }
+                }
+            }
+        });
+    };
+
+    const renderPromptSankeyChart = () => {
+        const plotData = [{
+            type: "sankey",
+            orientation: "h",
+            node: {
+                pad: 15,
+                thickness: 20,
+                line: { color: "black", width: 0.5 },
+                label: ["Vague Prompt", "Context-Rich Prompt", "Hallucination/Bug", "Working Code"],
+                color: ["#ef4444", "#4ade80", "#ef4444", "#4ade80"] // Red for bad, Green for good
+            },
+            link: {
+                source: [0, 1], // Vague -> Hallucination, Context-Rich -> Working Code
+                target: [2, 3],
+                value: [70, 30], // Example flow
+                color: ["rgba(239, 68, 68, 0.2)", "rgba(74, 222, 128, 0.2)"]
+            }
+        }];
+
+        const layout = {
+            title: "Prompt Quality Flow",
+            font: { size: 12 },
+            height: 300
+        };
+
+        Plotly.newPlot('prompt-sankey-chart', plotData, layout, {responsive: true});
+    };
+
+
+    const renderGlossary = () => {
+        glossaryList.innerHTML = ''; // Clear previous entries
+        DB.CoreTerminology.forEach(item => {
+            const termCard = document.createElement('div');
+            termCard.className = 'chart-container p-4'; // Reusing chart-container for styling
+            termCard.innerHTML = `
+                <div class="tooltip-container">
+                    <h4 class="text-xl font-semibold mb-2">${item.term}</h4>
+                    <div class="tooltip">
+                        <p class="text-xs text-left"><strong>Definition:</strong> ${item.definition}</p>
+                        <p class="text-xs text-left mt-2"><strong>Bootcamp Relevance:</strong> ${item.context_for_bootcamp}</p>
+                    </div>
+                </div>
+            `;
+            glossaryList.appendChild(termCard);
+        });
+    };
+
+    const updatePersonaDisplay = () => {
+        const persona = DB.Personas[state.selectedPersona];
+        if (persona) {
+            personaTitle.textContent = state.selectedPersona;
+            personaPainPoints.innerHTML = `<strong>Pain Points:</strong> ${persona.pain_points}`;
+            personaKeyMetric.innerHTML = `<strong>Key Metric:</strong> ${persona.key_metric}`;
+        }
+    };
+
+    const updateUI = () => {
+        // Hide all tab contents
+        Object.values(tabContents).forEach(content => content.classList.add('hidden'));
+        // Deactivate all tabs
+        Object.values(tabs).forEach(tab => tab.classList.remove('tab-active'));
+
+        // Show active tab content
+        tabContents[state.activeTab].classList.remove('hidden');
+        // Activate current tab
+        tabs[state.activeTab].classList.add('tab-active');
+
+        // Render charts only for visible tab to save resources (or conditionally if always present)
+        if (state.activeTab === 'market-validation') {
+            renderMarketGrowthChart();
+            renderTrustGapChart();
+        } else if (state.activeTab === 'core-frameworks') {
+            renderPromptSankeyChart();
+            // Conceptual - no specific render for autonomy slider or RAG graph besides initial HTML
+        } else if (state.activeTab === 'persona-mapping') {
+            updatePersonaDisplay();
+        } else if (state.activeTab === 'glossary') {
+            renderGlossary();
+        }
+    };
+
+    // --- EVENT LISTENERS ---
+    Object.keys(tabs).forEach(tabKey => {
+        tabs[tabKey].addEventListener('click', () => {
+            state.activeTab = tabKey;
+            updateUI();
+        });
+    });
+
+    personaSelect.addEventListener('change', (event) => {
+        state.selectedPersona = event.target.value;
+        updatePersonaDisplay();
+    });
+
+    // Dummy click for Context Window Modal demonstration
+    // This is a placeholder. In a real app, 'Iterate-Validate-Commit Loop' might be a clickable element.
+    const conceptualContextWindowTrigger = document.createElement('div');
+    conceptualContextWindowTrigger.textContent = 'Click to visualize Context Window';
+    conceptualContextWindowTrigger.className = 'text-center text-blue-600 cursor-pointer hover:underline mt-4';
+    if (iterateValidateCommitLoopElement) {
+        iterateValidateCommitLoopElement.appendChild(conceptualContextWindowTrigger);
+    }
+    conceptualContextWindowTrigger.addEventListener('click', () => {
+        contextWindowModal.classList.remove('hidden');
+    });
+
+    contextModalClose.addEventListener('click', () => {
+        contextWindowModal.classList.add('hidden');
+    });
+
+    contextWindowModal.addEventListener('click', (e) => {
+        if (e.target === contextWindowModal) {
+            contextWindowModal.classList.add('hidden');
+        }
+    });
+
+    // Initial Render
+    updateUI();
+});
+</script>
+
+</body>
+</html>
